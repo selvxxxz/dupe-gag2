@@ -1,0 +1,38 @@
+-- 🌱 Grow a Garden 2 - Pet & Seed Spawner / Dupe (RISKY)
+-- Usa solo en cuenta secundaria. No recomendado.
+
+local player = game.Players.LocalPlayer
+
+-- === CONFIG ===
+local selectedPet = "Legendary Pet Name"  -- Cambia por el nombre exacto
+local selectedSeed = "Candy Blossom"      -- o el que quieras
+local amount = 10                         -- cantidad a intentar duplicar/spawnear
+
+print("🚨 Intentando spawner/dupe... (usa con precaución)")
+
+-- Ejemplo básico de FireServer (esto varía mucho por update)
+for i = 1, amount do
+    task.wait(0.3)
+    
+    -- Intento de spawn pet (ajustar RemoteEvent real)
+    local petArgs = {
+        [1] = selectedPet,
+        [2] = 1
+    }
+    -- pcall para no crashear
+    pcall(function()
+        game:GetService("ReplicatedStorage"):FindFirstChild("GivePet", true):FireServer(unpack(petArgs))
+    end)
+    
+    -- Intento de seed
+    local seedArgs = {
+        [1] = selectedSeed,
+        [2] = amount
+    }
+    pcall(function()
+        game:GetService("ReplicatedStorage"):FindFirstChild("BuySeed", true):FireServer(unpack(seedArgs))
+        -- O el Remote de reclaim/dupe si existe
+    end)
+end
+
+warn("Proceso terminado. Revisa tu inventario. Si no funciona, el Remote cambió.")
